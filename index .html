@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siya Jewels — Luxury &amp; Traditional Premium Jewellery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-mist: #F7FAFA;
+      --sage-light: #D5E4E2;
+      --sage-main: #B4CCC9;
+      --sage-deep: #7B9B98;
+      --sage-ink: #273837;
+      --silver-border: #D9E2E1;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-mist);
+      color: var(--sage-ink);
+    }
+    .font-serif-luxury {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .sage-pill {
+      background: linear-gradient(135deg, #B5CCC9 0%, #98B6B3 100%);
+      color: #1F2E2D;
+    }
+    .sage-pill:hover {
+      background: linear-gradient(135deg, #A3BFBC 0%, #86A7A4 100%);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #invoicePrintableArea, #invoicePrintableArea * { visibility: visible; }
+      #invoicePrintableArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff;
+        padding: 24px;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== CUSTOMER AUTHENTICATION GATE ==================== -->
+  <div id="authGateModal" class="fixed inset-0 z-50 bg-[#EBF2F1]/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-[#D9E2E1] p-7 my-6">
+      <!-- Brand Circular Logo -->
+      <div class="flex flex-col items-center text-center mb-5">
+        <div id="authLogoSlot" class="w-24 h-24 rounded-full shadow-md overflow-hidden mb-3 border-2 border-[#B5CCC9]"></div>
+        <h1 class="font-serif-luxury text-3xl font-bold tracking-wide text-[#273837]">SIYA JEWELS</h1>
+        <p class="text-xs text-[#5E7371] mt-0.5">Luxury &amp; Traditional Premium Jewellery Collection &amp; Silver</p>
+      </div>
+
+      <!-- Auth Mode Switcher -->
+      <div class="grid grid-cols-2 bg-[#F1F6F6] p-1 rounded-xl mb-5 text-sm font-semibold">
+        <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-white text-[#273837] shadow-sm transition">Sign In</button>
+        <button id="tabRegisterBtn" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-[#5E7371] hover:text-[#273837] transition">Create Account</button>
+      </div>
+
+      <!-- Alert Banner -->
+      <div id="authAlert" class="hidden mb-4 p-3 rounded-xl text-xs font-medium bg-[#E4F0EE] text-[#1F3A38] border border-[#B5CCC9]"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" onsubmit="handleCustomerLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#5E7371] mb-1">Registered Email ID or Phone Number</label>
+          <input id="loginIdentifier" type="text" required placeholder="e.g. ananya@email.com or 9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1] bg-[#FAFDFD] text-sm focus:outline-none focus:border-[#7B9B98]" />
+        </div>
+        <div>
+          <div class="flex justify-between items-center mb-1">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[#5E7371]">Password</label>
+            <button type="button" onclick="switchAuthTab('forgot')" class="text-xs font-semibold text-[#567976] hover:underline">Forgot Password?</button>
+          </div>
+          <input id="loginPassword" type="password" required placeholder="Enter your password" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1] bg-[#FAFDFD] text-sm focus:outline-none focus:border-[#7B9B98]" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl sage-pill font-semibold text-sm shadow-sm transition">Enter Boutique</button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="registerForm" onsubmit="handleCustomerRegister(event)" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#5E7371] mb-1">Full Name</label>
+          <input id="regName" type="text" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1] bg-[#FAFDFD] text-sm focus:outline-none focus:border-[#7B9B98]" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[#5E7371] mb-1">Phone Number</label>
+            <input id="regPhone" type="tel" required placeholder="10-digit mobile" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1] bg-[#FAFDFD] text-sm focus:outline-none focus:border-[#7B9B98]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[#5E7371] mb-1">Email ID</label>
+            <input id="regEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1] bg-[#FAFDFD] text-sm focus:outline-none focus:border-[#7B9B98]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#5E7371] mb-1">Set Password</label>
+          <input id="regPassword" type="password" required minlength="4" placeholder="Create a secure password" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1] bg-[#FAFDFD] text-sm focus:outline-none focus:border-[#7B9B98]" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl sage-pill font-semibold text-sm shadow-sm transition">Register &amp; Save to SQL Registry</button>
+      </form>
+
+      <!-- FORGOT PASSWORD + OTP VERIFICATION FORM -->
+      <div id="forgotForm" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-[#273837]">Reset Password via OTP</h3>
+          <button type="button" onclick="switchAuthTab('login')" class="text-xs font-semibold text-[#567976] hover:underline">&larr; Back to Sign In</button>
+        </div>
+        <div id="otpStep1" class="space-y-3">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#5E7371]">Registered Email ID or Phone Number</label>
+          <input id="forgotIdentifier" type="text" placeholder="Enter registered email or mobile" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1] bg-[#FAFDFD] text-sm focus:outline-none focus:border-[#7B9B98]" />
+          <button type="button" onclick="sendPasswordOtp()" class="w-full py-2.5 rounded-xl sage-pill font-semibold text-sm">Send 6-Digit OTP</button>
+        </div>
+        <div id="otpStep2" class="hidden space-y-3 pt-2 border-t border-[#E6EEEE]">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[#5E7371] mb-1">Enter 6-Digit OTP</label>
+            <input id="otpInput" type="text" maxlength="6" placeholder="6-digit OTP" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1] bg-[#FAFDFD] text-sm tracking-widest font-bold focus:outline-none focus:border-[#7B9B98]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[#5E7371] mb-1">New Password</label>
+            <input id="newResetPassword" type="password" minlength="4" placeholder="Enter new password" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1] bg-[#FAFDFD] text-sm focus:outline-none focus:border-[#7B9B98]" />
+          </div>
+          <button type="button" onclick="verifyOtpAndReset()" class="w-full py-2.5 rounded-xl sage-pill font-semibold text-sm">Verify OTP &amp; Update Password</button>
+        </div>
+      </div>
+
+      <!-- Subtle Owner Access Link inside Gate -->
+      <div class="mt-6 pt-4 border-t border-[#EDF3F3] flex items-center justify-between text-xs text-[#6E8280]">
+        <a href="https://www.instagram.com/_siyajewels_?bqrl=anN0dHlhdXBidDhr" target="_blank" rel="noopener" class="hover:text-[#273837] font-medium">@_siyajewels_</a>
+        <button type="button" onclick="openOwnerPinModal()" class="hover:text-[#273837] font-medium">Owner Access</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-[#E6F0EE] text-[#273837] text-xs py-2 px-4 border-b border-[#D5E4E2]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span>BIS Hallmarked Gold, 925 Sterling Silver &amp; Anti-Tarnish Designer Jewellery &bull; Insured Pan-India Delivery</span>
+      <div class="flex items-center gap-4">
+        <a href="https://www.instagram.com/_siyajewels_?bqrl=anN0dHlhdXBidDhr" target="_blank" rel="noopener" class="font-semibold text-[#3C5B58] hover:underline flex items-center gap-1">
+          <span>Instagram @_siyajewels_</span>
+        </a>
+        <button onclick="openOwnerPinModal()" class="text-[#5E7371] hover:text-[#273837] font-medium">Owner</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E1EAE9]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <!-- Logo + Brand Name -->
+      <a href="#top" class="flex items-center gap-3">
+        <div id="headerLogoSlot" class="w-12 h-12 rounded-full overflow-hidden border border-[#B5CCC9] shadow-sm shrink-0"></div>
+        <div>
+          <span class="font-serif-luxury text-2xl font-bold tracking-wider text-[#273837] block leading-none">SIYA JEWELS</span>
+          <span class="text-[11px] text-[#647977] tracking-wide">Fine Gold, Silver &amp; Anti-Tarnish</span>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="hidden md:flex flex-1 max-w-md">
+        <input id="searchInput" oninput="renderProducts()" type="text" placeholder="Search necklaces, rings, silver, anti-tarnish..." class="w-full px-4 py-2 rounded-full bg-[#F4F8F8] border border-[#D9E2E1] text-sm focus:outline-none focus:border-[#7B9B98]" />
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2.5">
+        <div id="userBadge" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F2F7F7] border border-[#DCE6E5] text-xs">
+          <span id="loggedInUserName" class="font-semibold text-[#273837]">Guest</span>
+          <button onclick="logoutCustomer()" class="text-[#6E8280] hover:text-rose-600 font-medium ml-1">Logout</button>
+        </div>
+
+        <button onclick="openMyInvoicesModal()" class="px-3.5 py-2 rounded-full bg-white border border-[#CEDAD9] text-xs font-semibold text-[#273837] hover:bg-[#F3F8F8] transition">
+          My Invoices
+        </button>
+
+        <!-- Pastel Sage Bag Button matching Logo -->
+        <button onclick="toggleCart(true)" class="sage-pill px-4 py-2 rounded-full text-xs font-bold shadow-sm flex items-center gap-2 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Bag</span>
+          <span id="cartCountBadge" class="bg-white/90 text-[#273837] px-2 py-0.5 rounded-full text-[11px] font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="bg-gradient-to-br from-[#EEF5F4] via-[#F9FCFC] to-[#E5EFEF] border-b border-[#E1EAE9]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-14 grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#CFE0DE] text-xs font-semibold text-[#476663] tracking-wide">
+          CURATED BY SIYA JEWELS &bull; REAL &amp; ANTI-TARNISH COLLECTIONS
+        </span>
+        <h2 class="font-serif-luxury text-4xl sm:text-5xl font-bold text-[#223332] leading-tight">
+          Timeless Silver, Fine Gold &amp; Everyday Anti-Tarnish Elegance
+        </h2>
+        <p class="text-sm sm:text-base text-[#556B69] max-w-xl leading-relaxed">
+          Explore handcrafted heirloom gold and diamond creations alongside waterproof, tarnish-free everyday jewellery—with transparent itemized billing on every order.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#catalog" class="sage-pill px-6 py-3 rounded-full text-sm font-bold shadow-sm transition">Explore Collection</a>
+          <a href="https://www.instagram.com/_siyajewels_?bqrl=anN0dHlhdXBidDhr" target="_blank" rel="noopener" class="px-5 py-3 rounded-full bg-white border border-[#C8D8D6] text-sm font-semibold text-[#273837] hover:bg-[#F3F8F8] transition">
+            Follow @_siyajewels_
+          </a>
+        </div>
+      </div>
+
+      <!-- Brand Emblem Feature Card -->
+      <div class="md:col-span-5 flex justify-center">
+        <div class="bg-white/90 backdrop-blur-sm p-7 rounded-3xl border border-[#D8E5E4] shadow-sm text-center max-w-xs w-full">
+          <div id="heroLogoSlot" class="w-40 h-40 mx-auto rounded-full overflow-hidden shadow-md border-4 border-[#D6E6E4] mb-4"></div>
+          <p class="font-serif-luxury text-xl font-bold text-[#273837]">Siya Jewels Official</p>
+          <p class="text-xs text-[#607674] mt-1">Luxury &amp; Traditional Premium Jewellery Collection &amp; Silver</p>
+          <a href="https://www.instagram.com/_siyajewels_?bqrl=anN0dHlhdXBidDhr" target="_blank" rel="noopener" class="mt-4 inline-block text-xs font-bold text-[#466865] hover:underline">
+            instagram.com/_siyajewels_ &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATALOG SECTION ==================== -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex-1 w-full">
+    <!-- Filter & Sort Bar -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div class="flex flex-wrap gap-2" id="categoryTabs">
+        <button onclick="setCategory('All')" data-cat="All" class="cat-btn sage-pill px-4 py-2 rounded-full text-xs font-bold">All Jewellery</button>
+        <button onclick="setCategory('Real Jewellery')" data-cat="Real Jewellery" class="cat-btn bg-white border border-[#D9E2E1] text-[#3B4F4E] px-4 py-2 rounded-full text-xs font-semibold hover:bg-[#F2F7F7]">Real Gold &amp; Diamond</button>
+        <button onclick="setCategory('Artificial Anti-Tarnish')" data-cat="Artificial Anti-Tarnish" class="cat-btn bg-white border border-[#D9E2E1] text-[#3B4F4E] px-4 py-2 rounded-full text-xs font-semibold hover:bg-[#F2F7F7]">Artificial (Anti-Tarnish)</button>
+        <button onclick="setCategory('Pure Silver')" data-cat="Pure Silver" class="cat-btn bg-white border border-[#D9E2E1] text-[#3B4F4E] px-4 py-2 rounded-full text-xs font-semibold hover:bg-[#F2F7F7]">Pure 925 Silver</button>
+        <button onclick="setCategory('Necklaces')" data-cat="Necklaces" class="cat-btn bg-white border border-[#D9E2E1] text-[#3B4F4E] px-4 py-2 rounded-full text-xs font-semibold hover:bg-[#F2F7F7]">Necklaces</button>
+        <button onclick="setCategory('Earrings')" data-cat="Earrings" class="cat-btn bg-white border border-[#D9E2E1] text-[#3B4F4E] px-4 py-2 rounded-full text-xs font-semibold hover:bg-[#F2F7F7]">Earrings</button>
+        <button onclick="setCategory('Rings & Bangles')" data-cat="Rings & Bangles" class="cat-btn bg-white border border-[#D9E2E1] text-[#3B4F4E] px-4 py-2 rounded-full text-xs font-semibold hover:bg-[#F2F7F7]">Rings &amp; Bangles</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <select id="sortSelect" onchange="renderProducts()" class="px-3.5 py-2 rounded-full bg-white border border-[#D9E2E1] text-xs font-semibold text-[#273837] focus:outline-none">
+          <option value="featured">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-[#E1EAE9] mt-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5E7371]">
+      <div class="flex items-center gap-3">
+        <div id="footerLogoSlot" class="w-10 h-10 rounded-full overflow-hidden border border-[#B5CCC9]"></div>
+        <div>
+          <p class="font-bold text-[#273837]">Siya Jewels</p>
+          <p>Luxury &amp; Traditional Premium Jewellery Collection &amp; Silver</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://www.instagram.com/_siyajewels_?bqrl=anN0dHlhdXBidDhr" target="_blank" rel="noopener" class="font-semibold text-[#3C5B58] hover:underline">Instagram: @_siyajewels_</a>
+        <button onclick="openOwnerPinModal()" class="text-[#788C8A] hover:text-[#273837]">Owner Studio</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SHOPPING BAG DRAWER (SAGE PASTEL THEME) ==================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-40 bg-black/30 backdrop-blur-xs hidden" onclick="toggleCart(false)"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#F9FCFC] shadow-2xl border-l border-[#D5E4E2] transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header in Pastel Sage Matching Logo -->
+    <div class="p-5 bg-[#CFE2DF] border-b border-[#B5CCC9] flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-[#273837] font-bold text-sm">SJ</div>
+        <div>
+          <h3 class="font-serif-luxury text-xl font-bold text-[#1F2F2E]">Your Jewellery Bag</h3>
+          <p class="text-[11px] text-[#3E5755]">Itemized GST Invoice Generated at Checkout</p>
+        </div>
+      </div>
+      <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full bg-white/70 hover:bg-white text-[#273837] font-bold">&times;</button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+    <div class="p-5 bg-white border-t border-[#DCE6E5] space-y-3">
+      <div class="flex justify-between text-xs text-[#5E7371]">
+        <span>Subtotal</span>
+        <span id="cartSubtotal" class="font-semibold text-[#273837]">&#8377;0</span>
+      </div>
+      <div class="flex justify-between text-xs text-[#5E7371]">
+        <span>Jewellery GST (3%)</span>
+        <span id="cartGst" class="font-semibold text-[#273837]">&#8377;0</span>
+      </div>
+      <div class="flex justify-between text-base font-bold text-[#273837] pt-2 border-t border-[#E8EFEF]">
+        <span>Grand Total</span>
+        <span id="cartTotal">&#8377;0</span>
+      </div>
+      <button onclick="checkoutAndGenerateInvoice()" class="w-full py-3.5 rounded-xl sage-pill font-bold text-sm shadow-sm transition">
+        Place Order &amp; Generate Tax Invoice
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== ITEMIZED TAX INVOICE MODAL ==================== -->
+  <div id="invoiceModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-[#D5E4E2] overflow-hidden my-6">
+      <div class="p-4 bg-[#E6F0EE] border-b border-[#CFE0DE] flex items-center justify-between no-print">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#273837]">Official Tax Invoice</span>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg sage-pill text-xs font-bold">Print / Save PDF</button>
+          <button onclick="closeInvoiceModal()" class="w-8 h-8 rounded-full bg-white text-[#273837] font-bold">&times;</button>
+        </div>
+      </div>
+
+      <div id="invoicePrintableArea" class="p-6 sm:p-8 space-y-6 text-sm">
+        <div class="flex flex-col sm:flex-row justify-between items-start gap-4 pb-5 border-b border-[#E1EAE9]">
+          <div class="flex items-center gap-3">
+            <div id="invoiceLogoSlot" class="w-14 h-14 rounded-full overflow-hidden border border-[#B5CCC9]"></div>
+            <div>
+              <h2 class="font-serif-luxury text-2xl font-bold text-[#273837]">SIYA JEWELS</h2>
+              <p class="text-xs text-[#5E7371]">Luxury &amp; Traditional Premium Jewellery Collection &amp; Silver</p>
+              <p class="text-xs text-[#5E7371]">Instagram: @_siyajewels_</p>
+            </div>
+          </div>
+          <div class="sm:text-right text-xs space-y-1">
+            <p class="font-bold text-[#273837] text-sm" id="invNumber">INV-0000</p>
+            <p class="text-[#5E7371]" id="invDate">Date: --</p>
+            <p class="text-[#5E7371]">GSTIN: 27AABCS8912K1Z5</p>
+          </div>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="grid sm:grid-cols-2 gap-4 bg-[#F7FAFA] p-4 rounded-2xl border border-[#E3ECEB] text-xs">
+          <div>
+            <p class="uppercase tracking-wider text-[#6E8280] font-semibold mb-1">Billed To</p>
+            <p class="font-bold text-[#273837] text-sm" id="invCustName">Customer Name</p>
+            <p class="text-[#556B69]" id="invCustPhone">Phone: --</p>
+            <p class="text-[#556B69]" id="invCustEmail">Email: --</p>
+          </div>
+          <div class="sm:text-right">
+            <p class="uppercase tracking-wider text-[#6E8280] font-semibold mb-1">Billing Policy</p>
+            <p class="text-[#556B69]">Real Jewellery: Itemized Metal, Diamond &amp; Labour Charges</p>
+            <p class="text-[#556B69]">Artificial (Anti-Tarnish): Direct Net Value</p>
+          </div>
+        </div>
+
+        <!-- Itemized Charge Breakdown Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#EBF3F2] text-[#273837] border-y border-[#CFE0DE]">
+                <th class="py-2.5 px-3 font-bold">Jewellery Description</th>
+                <th class="py-2.5 px-2 font-bold">Type</th>
+                <th class="py-2.5 px-2 font-bold text-right">Metal Charge</th>
+                <th class="py-2.5 px-2 font-bold text-right">Diamond Charge</th>
+                <th class="py-2.5 px-2 font-bold text-right">Labour Charge</th>
+                <th class="py-2.5 px-2 font-bold text-center">Qty</th>
+                <th class="py-2.5 px-3 font-bold text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="invItemsBody" class="divide-y divide-[#E8EFEF]"></tbody>
+          </table>
+        </div>
+
+        <!-- Totals -->
+        <div class="flex justify-end">
+          <div class="w-full sm:w-64 space-y-1.5 text-xs bg-[#F7FAFA] p-4 rounded-2xl border border-[#E3ECEB]">
+            <div class="flex justify-between text-[#5E7371]">
+              <span>Taxable Subtotal</span>
+              <span class="font-semibold text-[#273837]" id="invSubtotal">&#8377;0</span>
+            </div>
+            <div class="flex justify-between text-[#5E7371]">
+              <span>GST (3%)</span>
+              <span class="font-semibold text-[#273837]" id="invGst">&#8377;0</span>
+            </div>
+            <div class="flex justify-between text-sm font-bold text-[#273837] pt-2 border-t border-[#DCE6E5]">
+              <span>Grand Total Paid</span>
+              <span id="invGrandTotal">&#8377;0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MY INVOICES HISTORY MODAL ==================== -->
+  <div id="myInvoicesModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-xl border border-[#D5E4E2]">
+      <div class="flex items-center justify-between pb-3 border-b border-[#E8EFEF]">
+        <h3 class="font-serif-luxury text-2xl font-bold text-[#273837]">My Purchase Invoices</h3>
+        <button onclick="document.getElementById('myInvoicesModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-[#F2F7F7] font-bold">&times;</button>
+      </div>
+      <div id="myInvoicesList" class="mt-4 space-y-3 max-h-80 overflow-y-auto text-xs"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PRIVATE OWNER PIN MODAL (NO HINTS) ==================== -->
+  <div id="ownerPinModal" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-[#D5E4E2] space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-luxury text-xl font-bold text-[#273837]">Authorized Owner Access</h3>
+        <button onclick="closeOwnerPinModal()" class="w-8 h-8 rounded-full bg-[#F2F7F7] font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-[#5E7371]">Enter your private owner PIN to manage catalogue pricing, real/anti-tarnish inventory, and SQL records.</p>
+      <form onsubmit="verifyOwnerPin(event)" class="space-y-3">
+        <input id="ownerPinInput" type="password" required autocomplete="off" placeholder="Enter private PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1] bg-[#FAFDFD] text-sm focus:outline-none focus:border-[#7B9B98]" />
+        <p id="ownerPinError" class="hidden text-xs text-rose-600 font-medium">Authentication failed.</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl sage-pill font-bold text-sm">Unlock Studio</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN STUDIO MODAL ==================== -->
+  <div id="adminStudioModal" class="fixed inset-0 z-50 bg-[#F2F7F7] hidden overflow-y-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <!-- Top Bar -->
+      <div class="bg-white p-5 rounded-3xl border border-[#D8E5E4] flex flex-wrap items-center justify-between gap-4 shadow-xs">
+        <div>
+          <h2 class="font-serif-luxury text-2xl font-bold text-[#273837]">Siya Jewels — Owner Studio</h2>
+          <p class="text-xs text-[#5E7371]">Manage Real Jewellery (Metal + Diamond + Labour) &amp; Artificial Anti-Tarnish Jewellery</p>
+        </div>
+        <button onclick="closeAdminStudio()" class="px-4 py-2 rounded-full bg-[#E6F0EE] text-[#273837] text-xs font-bold hover:bg-[#D5E4E2]">Exit Studio</button>
+      </div>
+
+      <!-- Studio Navigation Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchAdminTab('add')" id="admTabAdd" class="sage-pill px-4 py-2 rounded-full text-xs font-bold">+ Add Jewellery</button>
+        <button onclick="switchAdminTab('inventory')" id="admTabInventory" class="bg-white border border-[#D9E2E1] px-4 py-2 rounded-full text-xs font-semibold">Manage Catalogue</button>
+        <button onclick="switchAdminTab('orders')" id="admTabOrders" class="bg-white border border-[#D9E2E1] px-4 py-2 rounded-full text-xs font-semibold">Customer Invoices</button>
+        <button onclick="switchAdminTab('sql')" id="admTabSql" class="bg-white border border-[#D9E2E1] px-4 py-2 rounded-full text-xs font-semibold">SQL Registry &amp; Backend Code</button>
+        <button onclick="switchAdminTab('security')" id="admTabSecurity" class="bg-white border border-[#D9E2E1] px-4 py-2 rounded-full text-xs font-semibold">Logo &amp; Private PIN</button>
+      </div>
+
+      <!-- TAB 1: ADD JEWELLERY -->
+      <div id="adminPaneAdd" class="bg-white p-6 rounded-3xl border border-[#D8E5E4] shadow-xs">
+        <h3 class="font-serif-luxury text-xl font-bold text-[#273837] mb-4">Publish New Jewellery Piece</h3>
+        <form onsubmit="handleAddJewellery(event)" class="grid md:grid-cols-2 gap-5 text-xs">
+          <div class="space-y-3.5">
+            <div>
+              <label class="block font-semibold text-[#5E7371] mb-1">Jewellery Title</label>
+              <input id="prodName" type="text" required placeholder="e.g. Royal Kundan Choker or Anti-Tarnish Snake Chain" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1]" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-[#5E7371] mb-1">Jewellery Class</label>
+                <select id="prodJewelleryType" onchange="togglePricingMode()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1] bg-white font-semibold">
+                  <option value="Real Jewellery">Real Jewellery (Itemized)</option>
+                  <option value="Artificial Anti-Tarnish">Artificial (Anti-Tarnish)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-[#5E7371] mb-1">Collection Category</label>
+                <select id="prodCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1] bg-white">
+                  <option value="Real Jewellery">Real Jewellery</option>
+                  <option value="Artificial Anti-Tarnish">Artificial Anti-Tarnish</option>
+                  <option value="Pure Silver">Pure Silver</option>
+                  <option value="Necklaces">Necklaces</option>
+                  <option value="Earrings">Earrings</option>
+                  <option value="Rings & Bangles">Rings &amp; Bangles</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- REAL JEWELLERY CHARGE BREAKDOWN -->
+            <div id="realChargesBox" class="p-4 rounded-2xl bg-[#F4F9F8] border border-[#CFE0DE] space-y-3">
+              <p class="font-bold text-[#273837]">Real Jewellery Charge Breakdown (Shown on Customer Invoice)</p>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#5E7371] mb-1">Metal Charge (&#8377;)</label>
+                  <input id="metalCharge" type="number" min="0" value="18500" oninput="recalcRealTotal()" class="w-full px-3 py-2 rounded-xl border border-[#D9E2E1] bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#5E7371] mb-1">Diamond Charge (&#8377;)</label>
+                  <input id="diamondCharge" type="number" min="0" value="12000" oninput="recalcRealTotal()" class="w-full px-3 py-2 rounded-xl border border-[#D9E2E1] bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#5E7371] mb-1">Labour Charge (&#8377;)</label>
+                  <input id="labourCharge" type="number" min="0" value="3500" oninput="recalcRealTotal()" class="w-full px-3 py-2 rounded-xl border border-[#D9E2E1] bg-white" />
+                </div>
+              </div>
+              <div class="flex justify-between items-center pt-2 border-t border-[#DCE6E5] font-bold text-[#273837]">
+                <span>Calculated Selling Price:</span>
+                <span id="calculatedRealPrice" class="text-sm">&#8377;34,000</span>
+              </div>
+            </div>
+
+            <!-- ARTIFICIAL ANTI-TARNISH DIRECT PRICE -->
+            <div id="artificialPriceBox" class="hidden p-4 rounded-2xl bg-[#F4F9F8] border border-[#CFE0DE] space-y-2">
+              <p class="font-bold text-[#273837]">Artificial (Anti-Tarnish) Direct Amount</p>
+              <label class="block text-[11px] font-semibold text-[#5E7371]">Direct Selling Price (&#8377;)</label>
+              <input id="directArtificialPrice" type="number" min="1" value="1299" class="w-full px-3.5 py-2 rounded-xl border border-[#D9E2E1] bg-white font-bold" />
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            <div>
+              <label class="block font-semibold text-[#5E7371] mb-1">Upload Jewellery Image (from Device)</label>
+              <input id="prodImageFile" type="file" accept="image/*" onchange="previewAdminImage(event)" class="w-full px-3 py-2 rounded-xl border border-[#D9E2E1] bg-[#FAFDFD]" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[#5E7371] mb-1">Or Paste Image URL</label>
+              <input id="prodImageUrl" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-[#D9E2E1]" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[#5E7371] mb-1">Required Description &amp; Purity / Anti-Tarnish Specs</label>
+              <textarea id="prodDesc" rows="3" required placeholder="Describe hallmark purity, diamond clarity, weight, or waterproof anti-tarnish coating..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1]"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl sage-pill font-bold text-sm shadow-sm">Publish to Storefront</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 2: INVENTORY -->
+      <div id="adminPaneInventory" class="hidden bg-white p-6 rounded-3xl border border-[#D8E5E4]">
+        <h3 class="font-serif-luxury text-xl font-bold text-[#273837] mb-4">Active Storefront Catalogue</h3>
+        <div id="adminInventoryList" class="divide-y divide-[#E8EFEF] text-xs"></div>
+      </div>
+
+      <!-- TAB 3: ORDERS / INVOICES -->
+      <div id="adminPaneOrders" class="hidden bg-white p-6 rounded-3xl border border-[#D8E5E4]">
+        <h3 class="font-serif-luxury text-xl font-bold text-[#273837] mb-4">Generated Customer Invoices</h3>
+        <div id="adminOrdersList" class="space-y-3 text-xs"></div>
+      </div>
+
+      <!-- TAB 4: SQL REGISTRY & BACKEND CODE -->
+      <div id="adminPaneSql" class="hidden bg-white p-6 rounded-3xl border border-[#D8E5E4] space-y-5 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif-luxury text-xl font-bold text-[#273837]">SQL Customer &amp; Invoice Database</h3>
+            <p class="text-[#5E7371]">Live relational tables (`users`, `otp_logs`, `products`, `orders`, `order_items`) + downloadable MySQL &amp; Node.js files.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="downloadSqlSchema()" class="sage-pill px-4 py-2 rounded-xl font-bold">Download schema.sql</button>
+            <button onclick="downloadNodeServer()" class="bg-[#E6F0EE] px-4 py-2 rounded-xl font-bold text-[#273837]">Download server.js</button>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold text-[#273837] mb-2">Registered Users Table (`users`)</h4>
+          <div id="sqlUsersTable" class="overflow-x-auto border border-[#DCE6E5] rounded-2xl"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: LOGO & PRIVATE PIN -->
+      <div id="adminPaneSecurity" class="hidden bg-white p-6 rounded-3xl border border-[#D8E5E4] grid md:grid-cols-2 gap-6 text-xs">
+        <div class="space-y-3">
+          <h3 class="font-serif-luxury text-xl font-bold text-[#273837]">Brand Circular Logo</h3>
+          <p class="text-[#5E7371]">Upload a custom logo image or keep the official Siya Jewels sage-silver circular emblem.</p>
+          <input type="file" accept="image/*" onchange="updateCustomBrandLogo(event)" class="w-full px-3 py-2 rounded-xl border border-[#D9E2E1]" />
+          <button type="button" onclick="resetDefaultLogo()" class="px-4 py-2 rounded-xl bg-[#F2F7F7] font-semibold">Restore Default Siya Jewels Emblem</button>
+        </div>
+        <div class="space-y-3">
+          <h3 class="font-serif-luxury text-xl font-bold text-[#273837]">Update Private Owner PIN</h3>
+          <form onsubmit="updateOwnerPin(event)" class="space-y-3">
+            <input id="newOwnerPinInput" type="password" minlength="4" required placeholder="Enter new private PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D9E2E1]" />
+            <button type="submit" class="sage-pill px-5 py-2.5 rounded-xl font-bold">Save New PIN</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // Official Siya Jewels Circular Sage & Silver SVG Emblem
+    const DEFAULT_LOGO_SVG = `
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <defs>
+          <radialGradient id="sageGrad" cx="45%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#D7E6E4"/>
+            <stop offset="60%" stop-color="#B4CCC9"/>
+            <stop offset="100%" stop-color="#96B3B0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="120" cy="120" r="118" fill="url(#sageGrad)"/>
+        <circle cx="120" cy="120" r="111" fill="none" stroke="#F5FAFA" stroke-opacity="0.55" stroke-width="1.5"/>
+        <!-- Ornate Heart-Curve 'S' -->
+        <path d="M114 54 C97 50, 86 62, 92 75 C98 86, 118 89, 118 103 C118 117, 98 122, 84 114 C72 107, 71 91, 82 86 C89 83, 95 89, 93 95 C91 90, 85 88, 81 92 C76 97, 79 106, 88 110 C99 115, 111 110, 111 101 C111 91, 91 88, 86 75 C81 61, 95 46, 114 54 Z"
+              fill="#F7FCFC" stroke="#2D4240" stroke-width="1.4"/>
+        <!-- IYA -->
+        <text x="122" y="114" font-family="Cormorant Garamond, Georgia, serif" font-size="33" font-weight="700" letter-spacing="2" fill="#F7FCFC" stroke="#2D4240" stroke-width="1.1">IYA</text>
+        <!-- JEWELS -->
+        <text x="120" y="137" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700" letter-spacing="4.5" fill="#F7FCFC" stroke="#2D4240" stroke-width="0.7">JEWELS</text>
+        <!-- Tagline -->
+        <text x="120" y="155" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="6.4" font-weight="600" letter-spacing="0.4" fill="#243736">Luxury &amp; Traditional Premium Jewellery</text>
+        <text x="120" y="165" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="6.4" font-weight="600" letter-spacing="0.4" fill="#243736">Collection &amp; Silver</text>
+      </svg>
+    `;
+
+    // SQL-Structured LocalStorage Database
+    const DB_KEYS = {
+      USERS: 'sj_sql_users_v1',
+      OTPS: 'sj_sql_otp_logs_v1',
+      PRODUCTS: 'sj_sql_products_v1',
+      ORDERS: 'sj_sql_orders_v1',
+      SESSION: 'sj_active_customer_v1',
+      OWNER_PIN: 'sj_owner_pin_v1',
+      CUSTOM_LOGO: 'sj_custom_logo_v1'
+    };
+
+    const INITIAL_PRODUCTS = [
+      {
+        id: 101,
+        name: 'Aaradhya 22K Gold & Diamond Choker',
+        jewelleryType: 'Real Jewellery',
+        category: 'Real Jewellery',
+        metalCharge: 52000,
+        diamondCharge: 28500,
+        labourCharge: 7500,
+        price: 88000,
+        description: 'BIS 916 Hallmarked 22K yellow gold bridal choker set with VVS-EF natural diamonds and handcrafted filigree.',
+        image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 102,
+        name: 'Everglow 18K PVD Anti-Tarnish Snake Chain',
+        jewelleryType: 'Artificial Anti-Tarnish',
+        category: 'Artificial Anti-Tarnish',
+        metalCharge: 0,
+        diamondCharge: 0,
+        labourCharge: 0,
+        price: 1199,
+        description: 'Waterproof, sweat-proof 316L stainless steel herringbone snake chain with thick 18K gold PVD anti-tarnish coating.',
+        image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 103,
+        name: 'Noor Solitaire Diamond & Platinum Band',
+        jewelleryType: 'Real Jewellery',
+        category: 'Rings & Bangles',
+        metalCharge: 24000,
+        diamondCharge: 31000,
+        labourCharge: 4200,
+        price: 59200,
+        description: 'Certified Pt950 platinum ring crowned with a brilliant-cut solitaire diamond and pave gallery.',
+        image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 104,
+        name: 'Celeste Anti-Tarnish Clover Bracelet',
+        jewelleryType: 'Artificial Anti-Tarnish',
+        category: 'Artificial Anti-Tarnish',
+        metalCharge: 0,
+        diamondCharge: 0,
+        labourCharge: 0,
+        price: 949,
+        description: 'Hypoallergenic mother-of-pearl clover motif bracelet engineered with lifetime anti-tarnish finish for daily wear.',
+        image: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 105,
+        name: 'Chandrika 925 Pure Silver Jhumka Earrings',
+        jewelleryType: 'Real Jewellery',
+        category: 'Pure Silver',
+        metalCharge: 3200,
+        diamondCharge: 950,
+        labourCharge: 850,
+        price: 5000,
+        description: 'Hallmarked 925 sterling silver temple jhumkas embellished with uncut spinel stones and pearl drops.',
+        image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 106,
+        name: 'Aurelia Anti-Tarnish Sculpted Hoops',
+        jewelleryType: 'Artificial Anti-Tarnish',
+        category: 'Earrings',
+        metalCharge: 0,
+        diamondCharge: 0,
+        labourCharge: 0,
+        price: 799,
+        description: 'Featherlight hollow-core gold-plated anti-tarnish hoops resistant to perfume, humidity, and water.',
+        image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    let activeCategory = 'All';
+    let cart = [];
+    let pendingOtpRecord = null;
+    let uploadedProductBase64 = '';
+
+    // Helpers
+    const getUsers = () => JSON.parse(localStorage.getItem(DB_KEYS.USERS) || '[]');
+    const saveUsers = (list) => localStorage.setItem(DB_KEYS.USERS, JSON.stringify(list));
+    const getProducts = () => {
+      const stored = localStorage.getItem(DB_KEYS.PRODUCTS);
+      if (!stored) {
+        localStorage.setItem(DB_KEYS.PRODUCTS, JSON.stringify(INITIAL_PRODUCTS));
+        return INITIAL_PRODUCTS;
+      }
+      return JSON.parse(stored);
+    };
+    const saveProducts = (list) => localStorage.setItem(DB_KEYS.PRODUCTS, JSON.stringify(list));
+    const getOrders = () => JSON.parse(localStorage.getItem(DB_KEYS.ORDERS) || '[]');
+    const saveOrders = (list) => localStorage.setItem(DB_KEYS.ORDERS, JSON.stringify(list));
+    const getActiveUser = () => JSON.parse(localStorage.getItem(DB_KEYS.SESSION) || 'null');
+    const formatINR = (num) => '₹' + Number(num || 0).toLocaleString('en-IN');
+
+    // Render Circular Logo Across Slots
+    function renderAllLogos() {
+      const customLogo = localStorage.getItem(DB_KEYS.CUSTOM_LOGO);
+      const html = customLogo
+        ? `<img src="${customLogo}" alt="Siya Jewels Logo" class="w-full h-full object-cover" />`
+        : DEFAULT_LOGO_SVG;
+      ['authLogoSlot', 'headerLogoSlot', 'heroLogoSlot', 'footerLogoSlot', 'invoiceLogoSlot'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+      });
+    }
+
+    // ==================== CUSTOMER AUTHENTICATION & OTP ====================
+    function switchAuthTab(mode) {
+      const alertBox = document.getElementById('authAlert');
+      alertBox.classList.add('hidden');
+      document.getElementById('loginForm').classList.toggle('hidden', mode !== 'login');
+      document.getElementById('registerForm').classList.toggle('hidden', mode !== 'register');
+      document.getElementById('forgotForm').classList.toggle('hidden', mode !== 'forgot');
+
+      const loginBtn = document.getElementById('tabLoginBtn');
+      const regBtn = document.getElementById('tabRegisterBtn');
+      if (mode === 'login') {
+        loginBtn.className = 'py-2 rounded-lg bg-white text-[#273837] shadow-sm transition';
+        regBtn.className = 'py-2 rounded-lg text-[#5E7371] hover:text-[#273837] transition';
+      } else if (mode === 'register') {
+        regBtn.className = 'py-2 rounded-lg bg-white text-[#273837] shadow-sm transition';
+        loginBtn.className = 'py-2 rounded-lg text-[#5E7371] hover:text-[#273837] transition';
+      }
+    }
+
+    function showAuthAlert(msg, isError = false) {
+      const el = document.getElementById('authAlert');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.className = isError
+        ? 'mb-4 p-3 rounded-xl text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200'
+        : 'mb-4 p-3 rounded-xl text-xs font-medium bg-[#E4F0EE] text-[#1F3A38] border border-[#B5CCC9]';
+    }
+
+    function handleCustomerRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const password = document.getElementById('regPassword').value;
+
+      const users = getUsers();
+      if (users.some(u => u.email === email || u.phone === phone)) {
+        showAuthAlert('An account with this Email ID or Phone Number already exists. Please Sign In.', true);
+        return;
+      }
+
+      const newUser = {
+        user_id: users.length + 1,
+        full_name: name,
+        phone,
+        email,
+        password_hash: btoa(password),
+        created_at: new Date().toISOString()
+      };
+      users.push(newUser);
+      saveUsers(users);
+      localStorage.setItem(DB_KEYS.SESSION, JSON.stringify(newUser));
+      unlockStorefrontForUser(newUser);
+    }
+
+    function handleCustomerLogin(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('loginIdentifier').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const users = getUsers();
+
+      const matched = users.find(
+        u => (u.email === identifier || u.phone === identifier) && u.password_hash === btoa(password)
+      );
+      if (!matched) {
+        showAuthAlert('Invalid Email/Phone or Password. New visitors can register via Create Account.', true);
+        return;
+      }
+      localStorage.setItem(DB_KEYS.SESSION, JSON.stringify(matched));
+      unlockStorefrontForUser(matched);
+    }
+
+    function sendPasswordOtp() {
+      const identifier = document.getElementById('forgotIdentifier').value.trim().toLowerCase();
+      const users = getUsers();
+      const user = users.find(u => u.email === identifier || u.phone === identifier);
+      if (!user) {
+        showAuthAlert('No registered account found matching that Email ID or Phone Number.', true);
+        return;
+      }
+      const otpCode = String(Math.floor(100000 + Math.random() * 900000));
+      pendingOtpRecord = { userId: user.user_id, otp: otpCode };
+
+      const logs = JSON.parse(localStorage.getItem(DB_KEYS.OTPS) || '[]');
+      logs.push({ otp_id: logs.length + 1, user_id: user.user_id, otp_code: otpCode, sent_to: `${user.email} / ${user.phone}`, created_at: new Date().toISOString() });
+      localStorage.setItem(DB_KEYS.OTPS, JSON.stringify(logs));
+
+      document.getElementById('otpStep2').classList.remove('hidden');
+      showAuthAlert(`OTP ${otpCode} dispatched to registered Email (${user.email}) & Phone (${user.phone}). Enter it below to reset password.`);
+    }
+
+    function verifyOtpAndReset() {
+      const enteredOtp = document.getElementById('otpInput').value.trim();
+      const newPass = document.getElementById('newResetPassword').value;
+      if (!pendingOtpRecord || enteredOtp !== pendingOtpRecord.otp) {
+        showAuthAlert('Incorrect OTP. Please check the code sent to your registered Email/Phone.', true);
+        return;
+      }
+      if (newPass.length < 4) {
+        showAuthAlert('Please enter a new password of at least 4 characters.', true);
+        return;
+      }
+      const users = getUsers();
+      const idx = users.findIndex(u => u.user_id === pendingOtpRecord.userId);
+      if (idx !== -1) {
+        users[idx].password_hash = btoa(newPass);
+        saveUsers(users);
+      }
+      pendingOtpRecord = null;
+      document.getElementById('otpStep2').classList.add('hidden');
+      switchAuthTab('login');
+      showAuthAlert('Password updated successfully in SQL database. Please sign in with your new password.');
+    }
+
+    function unlockStorefrontForUser(user) {
+      document.getElementById('authGateModal').classList.add('hidden');
+      document.getElementById('userBadge').classList.remove('hidden');
+      document.getElementById('loggedInUserName').textContent = user.full_name;
+    }
+
+    function logoutCustomer() {
+      localStorage.removeItem(DB_KEYS.SESSION);
+      document.getElementById('authGateModal').classList.remove('hidden');
+    }
+
+    // ==================== CATALOG RENDERING ====================
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn sage-pill px-4 py-2 rounded-full text-xs font-bold';
+        } else {
+          btn.className = 'cat-btn bg-white border border-[#D9E2E1] text-[#3B4F4E] px-4 py-2 rounded-full text-xs font-semibold hover:bg-[#F2F7F7]';
+        }
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const query = (document.getElementById('searchInput')?.value || '').toLowerCase();
+      const sortBy = document.getElementById('sortSelect').value;
+
+      let items = getProducts().filter(p => {
+        const matchesCat =
+          activeCategory === 'All' ||
+          p.category === activeCategory ||
+          p.jewelleryType === activeCategory;
+        const matchesSearch =
+          p.name.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query) ||
+          p.jewelleryType.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      if (sortBy === 'low') items.sort((a, b) => a.price - b.price);
+      if (sortBy === 'high') items.sort((a, b) => b.price - a.price);
+
+      grid.innerHTML = items.map(p => {
+        const isReal = p.jewelleryType === 'Real Jewellery';
+        const badgeStyle = isReal
+          ? 'bg-[#E5F1EF] text-[#234340] border-[#B5CCC9]'
+          : 'bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]';
+        const breakdownHtml = isReal
+          ? `<div class="mt-2.5 pt-2.5 border-t border-[#EDF3F3] grid grid-cols-3 gap-1 text-[10px] text-[#5E7371]">
+               <div><span class="block text-[#829694]">Metal</span><strong class="text-[#273837]">${formatINR(p.metalCharge)}</strong></div>
+               <div><span class="block text-[#829694]">Diamond</span><strong class="text-[#273837]">${formatINR(p.diamondCharge)}</strong></div>
+               <div><span class="block text-[#829694]">Labour</span><strong class="text-[#273837]">${formatINR(p.labourCharge)}</strong></div>
+             </div>`
+          : `<div class="mt-2.5 pt-2.5 border-t border-[#EDF3F3] text-[11px] text-[#4B6663] font-medium">
+               Waterproof &bull; Anti-Tarnish Direct Value
+             </div>`;
+
+        return `
+          <div class="bg-white rounded-3xl border border-[#DCE6E5] overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+            <div class="relative h-60 bg-[#EEF4F4] overflow-hidden">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-bold border ${badgeStyle}">
+                ${p.jewelleryType}
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6D8280]">${p.category}</span>
+                <h3 class="font-serif-luxury text-xl font-bold text-[#273837] mt-0.5">${p.name}</h3>
+                <p class="text-xs text-[#5E7371] mt-1.5 line-clamp-2 leading-relaxed">${p.description}</p>
+                ${breakdownHtml}
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#E8EFEF] flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] uppercase text-[#758A88] block">Price (Excl. GST)</span>
+                  <span class="text-lg font-bold text-[#273837]">${formatINR(p.price)}</span>
+                </div>
+                <button onclick="addToCart(${p.id})" class="sage-pill px-4 py-2 rounded-full text-xs font-bold shadow-xs transition">
+                  + Add to Bag
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== CART & INVOICE GENERATION ====================
+    function toggleCart(open) {
+      const overlay = document.getElementById('cartOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+        renderCart();
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function addToCart(productId) {
+      const product = getProducts().find(p => p.id === productId);
+      if (!product) return;
+      const existing = cart.find(c => c.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartBadge();
+      toggleCart(true);
+    }
+
+    function updateQty(productId, delta) {
+      const idx = cart.findIndex(c => c.id === productId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateCartBadge() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCountBadge').textContent = count;
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 text-xs text-[#6E8280]">Your jewellery bag is empty.</div>`;
+        document.getElementById('cartSubtotal').textContent = '₹0';
+        document.getElementById('cartGst').textContent = '₹0';
+        document.getElementById('cartTotal').textContent = '₹0';
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cart.map(item => {
+        const lineTotal = item.price * item.qty;
+        subtotal += lineTotal;
+        return `
+          <div class="flex gap-3 bg-white p-3.5 rounded-2xl border border-[#DCE6E5]">
+            <img src="${item.image}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <p class="font-bold text-xs text-[#273837] truncate">${item.name}</p>
+              <p class="text-[10px] text-[#5E7371]">${item.jewelleryType}</p>
+              <p class="text-xs font-bold text-[#273837] mt-1">${formatINR(lineTotal)}</p>
+              <div class="flex items-center gap-2 mt-2">
+                <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-full bg-[#EEF4F4] text-xs font-bold">-</button>
+                <span class="text-xs font-bold">${item.qty}</span>
+                <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-full bg-[#EEF4F4] text-xs font-bold">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const gst = Math.round(subtotal * 0.03);
+      document.getElementById('cartSubtotal').textContent = formatINR(subtotal);
+      document.getElementById('cartGst').textContent = formatINR(gst);
+      document.getElementById('cartTotal').textContent = formatINR(subtotal + gst);
+    }
+
+    function checkoutAndGenerateInvoice() {
+      if (cart.length === 0) return;
+      const customer = getActiveUser() || { full_name: 'Valued Guest', phone: '--', email: '--' };
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const gst = Math.round(subtotal * 0.03);
+      const grandTotal = subtotal + gst;
+
+      const order = {
+        invoice_number: 'SJ-' + Date.now().toString().slice(-6),
+        created_at: new Date().toLocaleString('en-IN'),
+        customer,
+        items: JSON.parse(JSON.stringify(cart)),
+        subtotal,
+        gst,
+        grandTotal
+      };
+
+      const orders = getOrders();
+      orders.unshift(order);
+      saveOrders(orders);
+
+      cart = [];
+      updateCartBadge();
+      toggleCart(false);
+      displayInvoice(order);
+    }
+
+    function displayInvoice(order) {
+      document.getElementById('invNumber').textContent = 'Invoice #' + order.invoice_number;
+      document.getElementById('invDate').textContent = 'Date: ' + order.created_at;
+      document.getElementById('invCustName').textContent = order.customer.full_name;
+      document.getElementById('invCustPhone').textContent = 'Phone: ' + order.customer.phone;
+      document.getElementById('invCustEmail').textContent = 'Email: ' + order.customer.email;
+
+      document.getElementById('invItemsBody').innerHTML = order.items.map(item => {
+        const isReal = item.jewelleryType === 'Real Jewellery';
+        return `
+          <tr>
+            <td class="py-3 px-3 font-semibold text-[#273837]">${item.name}</td>
+            <td class="py-3 px-2 text-[#5E7371]">${item.jewelleryType}</td>
+            <td class="py-3 px-2 text-right">${isReal ? formatINR(item.metalCharge) : '—'}</td>
+            <td class="py-3 px-2 text-right">${isReal ? formatINR(item.diamondCharge) : '—'}</td>
+            <td class="py-3 px-2 text-right">${isReal ? formatINR(item.labourCharge) : '—'}</td>
+            <td class="py-3 px-2 text-center font-bold">${item.qty}</td>
+            <td class="py-3 px-3 text-right font-bold text-[#273837]">${formatINR(item.price * item.qty)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('invSubtotal').textContent = formatINR(order.subtotal);
+      document.getElementById('invGst').textContent = formatINR(order.gst);
+      document.getElementById('invGrandTotal').textContent = formatINR(order.grandTotal);
+
+      const modal = document.getElementById('invoiceModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInvoiceModal() {
+      const modal = document.getElementById('invoiceModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openMyInvoicesModal() {
+      const user = getActiveUser();
+      const allOrders = getOrders();
+      const userOrders = user ? allOrders.filter(o => o.customer.email === user.email) : allOrders;
+      const list = document.getElementById('myInvoicesList');
+
+      if (userOrders.length === 0) {
+        list.innerHTML = `<p class="text-[#6E8280] py-6 text-center">No invoices found yet. Place an order to generate your itemized tax invoice.</p>`;
+      } else {
+        list.innerHTML = userOrders.map((o, idx) => `
+          <div class="p-3.5 rounded-2xl border border-[#DCE6E5] flex items-center justify-between">
+            <div>
+              <p class="font-bold text-[#273837]">${o.invoice_number} &bull; ${formatINR(o.grandTotal)}</p>
+              <p class="text-[#5E7371]">${o.created_at} (${o.items.length} item(s))</p>
+            </div>
+            <button onclick='displayInvoice(${JSON.stringify(o).replace(/'/g, "&#39;")})' class="sage-pill px-3 py-1.5 rounded-lg font-bold">View Invoice</button>
+          </div>
+        `).join('');
+      }
+      const modal = document.getElementById('myInvoicesModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // ==================== PRIVATE ADMIN / OWNER STUDIO ====================
+    function getOwnerPin() {
+      return localStorage.getItem(DB_KEYS.OWNER_PIN) || 'admin123';
+    }
+
+    function openOwnerPinModal() {
+      document.getElementById('ownerPinInput').value = '';
+      document.getElementById('ownerPinError').classList.add('hidden');
+      const modal = document.getElementById('ownerPinModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOwnerPinModal() {
+      const modal = document.getElementById('ownerPinModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verifyOwnerPin(e) {
+      e.preventDefault();
+      const entered = document.getElementById('ownerPinInput').value;
+      if (entered !== getOwnerPin()) {
+        document.getElementById('ownerPinError').classList.remove('hidden');
+        return;
+      }
+      closeOwnerPinModal();
+      document.getElementById('adminStudioModal').classList.remove('hidden');
+      switchAdminTab('add');
+    }
+
+    function closeAdminStudio() {
+      document.getElementById('adminStudioModal').classList.add('hidden');
+    }
+
+    function switchAdminTab(tab) {
+      const panes = {
+        add: 'adminPaneAdd',
+        inventory: 'adminPaneInventory',
+        orders: 'adminPaneOrders',
+        sql: 'adminPaneSql',
+        security: 'adminPaneSecurity'
+      };
+      const tabs = {
+        add: 'admTabAdd',
+        inventory: 'admTabInventory',
+        orders: 'admTabOrders',
+        sql: 'admTabSql',
+        security: 'admTabSecurity'
+      };
+      Object.keys(panes).forEach(k => {
+        document.getElementById(panes[k]).classList.toggle('hidden', k !== tab);
+        document.getElementById(tabs[k]).className =
+          k === tab
+            ? 'sage-pill px-4 py-2 rounded-full text-xs font-bold'
+            : 'bg-white border border-[#D9E2E1] px-4 py-2 rounded-full text-xs font-semibold';
+      });
+      if (tab === 'inventory') renderAdminInventory();
+      if (tab === 'orders') renderAdminOrders();
+      if (tab === 'sql') renderSqlTables();
+    }
+
+    function togglePricingMode() {
+      const type = document.getElementById('prodJewelleryType').value;
+      const isReal = type === 'Real Jewellery';
+      document.getElementById('realChargesBox').classList.toggle('hidden', !isReal);
+      document.getElementById('artificialPriceBox').classList.toggle('hidden', isReal);
+    }
+
+    function recalcRealTotal() {
+      const m = Number(document.getElementById('metalCharge').value || 0);
+      const d = Number(document.getElementById('diamondCharge').value || 0);
+      const l = Number(document.getElementById('labourCharge').value || 0);
+      document.getElementById('calculatedRealPrice').textContent = formatINR(m + d + l);
+    }
+
+    function previewAdminImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { uploadedProductBase64 = reader.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAddJewellery(e) {
+      e.preventDefault();
+      const name = document.getElementById('prodName').value.trim();
+      const jewelleryType = document.getElementById('prodJewelleryType').value;
+      const category = document.getElementById('prodCategory').value;
+      const description = document.getElementById('prodDesc').value.trim();
+      const imageUrl = document.getElementById('prodImageUrl').value.trim();
+
+      let metalCharge = 0, diamondCharge = 0, labourCharge = 0, price = 0;
+      if (jewelleryType === 'Real Jewellery') {
+        metalCharge = Number(document.getElementById('metalCharge').value || 0);
+        diamondCharge = Number(document.getElementById('diamondCharge').value || 0);
+        labourCharge = Number(document.getElementById('labourCharge').value || 0);
+        price = metalCharge + diamondCharge + labourCharge;
+      } else {
+        price = Number(document.getElementById('directArtificialPrice').value || 0);
+      }
+
+      const finalImage =
+        uploadedProductBase64 ||
+        imageUrl ||
+        'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80';
+
+      const products = getProducts();
+      products.unshift({
+        id: Date.now(),
+        name,
+        jewelleryType,
+        category,
+        metalCharge,
+        diamondCharge,
+        labourCharge,
+        price,
+        description,
+        image: finalImage
+      });
+      saveProducts(products);
+      uploadedProductBase64 = '';
+      e.target.reset();
+      recalcRealTotal();
+      renderProducts();
+      alert('Jewellery item published to Siya Jewels storefront!');
+    }
+
+    function renderAdminInventory() {
+      const list = document.getElementById('adminInventoryList');
+      list.innerHTML = getProducts().map(p => `
+        <div class="py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <img src="${p.image}" class="w-12 h-12 rounded-xl object-cover" />
+            <div>
+              <p class="font-bold text-[#273837]">${p.name} <span class="text-[#6E8280] font-normal">(${p.jewelleryType})</span></p>
+              <p class="text-[#5E7371]">Price: <strong>${formatINR(p.price)}</strong> ${p.jewelleryType === 'Real Jewellery' ? `(Metal: ${formatINR(p.metalCharge)}, Diamond: ${formatINR(p.diamondCharge)}, Labour: ${formatINR(p.labourCharge)})` : '(Direct Anti-Tarnish Rate)'}</p>
+            </div>
+          </div>
+          <button onclick="deleteProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 font-semibold">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function deleteProduct(id) {
+      saveProducts(getProducts().filter(p => p.id !== id));
+      renderAdminInventory();
+      renderProducts();
+    }
+
+    function renderAdminOrders() {
+      const orders = getOrders();
+      const container = document.getElementById('adminOrdersList');
+      if (orders.length === 0) {
+        container.innerHTML = `<p class="text-[#6E8280]">No customer invoices generated yet.</p>`;
+        return;
+      }
+      container.innerHTML = orders.map(o => `
+        <div class="p-4 rounded-2xl border border-[#DCE6E5] flex items-center justify-between">
+          <div>
+            <p class="font-bold text-[#273837]">${o.invoice_number} — ${o.customer.full_name} (${o.customer.phone})</p>
+            <p class="text-[#5E7371]">${o.created_at} &bull; Total: <strong>${formatINR(o.grandTotal)}</strong></p>
+          </div>
+          <button onclick='displayInvoice(${JSON.stringify(o).replace(/'/g, "&#39;")})' class="sage-pill px-3.5 py-1.5 rounded-lg font-bold">Open Tax Invoice</button>
+        </div>
+      `).join('');
+    }
+
+    function renderSqlTables() {
+      const users = getUsers();
+      const container = document.getElementById('sqlUsersTable');
+      if (users.length === 0) {
+        container.innerHTML = `<p class="p-4 text-[#6E8280]">No registered customers in SQL table yet.</p>`;
+        return;
+      }
+      container.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-[#EBF3F2] text-[#273837]">
+            <tr>
+              <th class="p-2.5">user_id</th>
+              <th class="p-2.5">full_name</th>
+              <th class="p-2.5">phone</th>
+              <th class="p-2.5">email</th>
+              <th class="p-2.5">created_at</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E8EFEF]">
+            ${users.map(u => `
+              <tr>
+                <td class="p-2.5">${u.user_id}</td>
+                <td class="p-2.5 font-semibold">${u.full_name}</td>
+                <td class="p-2.5">${u.phone}</td>
+                <td class="p-2.5">${u.email}</td>
+                <td class="p-2.5">${u.created_at}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function updateCustomBrandLogo(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem(DB_KEYS.CUSTOM_LOGO, reader.result);
+        renderAllLogos();
+        alert('Brand logo updated across storefront and invoices!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetDefaultLogo() {
+      localStorage.removeItem(DB_KEYS.CUSTOM_LOGO);
+      renderAllLogos();
+      alert('Restored default Siya Jewels circular emblem.');
+    }
+
+    function updateOwnerPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('newOwnerPinInput').value.trim();
+      if (pin.length >= 4) {
+        localStorage.setItem(DB_KEYS.OWNER_PIN, pin);
+        document.getElementById('newOwnerPinInput').value = '';
+        alert('Private owner PIN updated.');
+      }
+    }
+
+    // Downloadable SQL Schema & Node.js Backend
+    function downloadTextFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    function downloadSqlSchema() {
+      const sql = `-- Siya Jewels MySQL / PostgreSQL Relational Schema
+CREATE TABLE users (
+  user_id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(120) NOT NULL,
+  phone VARCHAR(20) UNIQUE NOT NULL,
+  email VARCHAR(160) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE otp_logs (
+  otp_id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  otp_code VARCHAR(6) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  verified TINYINT(1) DEFAULT 0,
+  FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+CREATE TABLE products (
+  product_id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(180) NOT NULL,
+  jewellery_type ENUM('Real Jewellery', 'Artificial Anti-Tarnish') NOT NULL,
+  category VARCHAR(80) NOT NULL,
+  metal_charge DECIMAL(12,2) DEFAULT 0.00,
+  diamond_charge DECIMAL(12,2) DEFAULT 0.00,
+  labour_charge DECIMAL(12,2) DEFAULT 0.00,
+  selling_price DECIMAL(12,2) NOT NULL,
+  description TEXT,
+  image_url LONGTEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE orders (
+  order_id INT AUTO_INCREMENT PRIMARY KEY,
+  invoice_number VARCHAR(40) UNIQUE NOT NULL,
+  user_id INT NOT NULL,
+  subtotal DECIMAL(12,2) NOT NULL,
+  gst_amount DECIMAL(12,2) NOT NULL,
+  grand_total DECIMAL(12,2) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+CREATE TABLE order_items (
+  item_id INT AUTO_INCREMENT PRIMARY KEY,
+  order_id INT NOT NULL,
+  product_id INT NOT NULL,
+  jewellery_type VARCHAR(60) NOT NULL,
+  metal_charge DECIMAL(12,2) DEFAULT 0.00,
+  diamond_charge DECIMAL(12,2) DEFAULT 0.00,
+  labour_charge DECIMAL(12,2) DEFAULT 0.00,
+  unit_price DECIMAL(12,2) NOT NULL,
+  quantity INT NOT NULL,
+  FOREIGN KEY (order_id) REFERENCES orders(order_id)
+);`;
+      downloadTextFile('schema.sql', sql);
+    }
+
+    function downloadNodeServer() {
+      const js = `// Siya Jewels Express + MySQL Backend Starter
+const express = require('express');
+const mysql = require('mysql2/promise');
+const bcrypt = require('bcryptjs');
+const app = express();
+app.use(express.json({ limit: '10mb' }));
+
+const pool = mysql.createPool({
+  host: 'localhost',
+  user: 'root',
+  password: 'YOUR_DB_PASSWORD',
+  database: 'siya_jewels'
+});
+
+app.post('/api/register', async (req, res) => {
+  const { full_name, phone, email, password } = req.body;
+  const hash = await bcrypt.hash(password, 10);
+  const [result] = await pool.execute(
+    'INSERT INTO users (full_name, phone, email, password_hash) VALUES (?, ?, ?, ?)',
+    [full_name, phone, email, hash]
+  );
+  res.json({ user_id: result.insertId, full_name, phone, email });
+});
+
+app.listen(3000, () => console.log('Siya Jewels SQL API running on port 3000'));`;
+      downloadTextFile('server.js', js);
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAllLogos();
+      renderProducts();
+      const activeUser = getActiveUser();
+      if (activeUser) {
+        unlockStorefrontForUser(activeUser);
+      }
+    });
+  </script>
+</body>
+</html>
